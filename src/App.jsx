@@ -1,10 +1,6 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 
 import Navbar from "./Navbar";
-import Home from "./Home";
-import AddProject from "./AddProject";
-import ProjectDetails from "./assets/ProjectDetails";
 
 import "./App.css";
 
@@ -15,23 +11,59 @@ function App() {
     { id: 3, title: "Weather App", description: "Check current weather" },
   ]);
 
-  const addProject = (project) => {
-    setProjects([...projects, { ...project, id: Date.now() }]);
+  const addProject = (title, description) => {
+    setProjects([...projects, { 
+      id: Date.now(), 
+      title, 
+      description 
+    }]);
   };
 
   return (
-    <Router>
+    <div>
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home projects={projects} />} />
-        <Route path="/add" element={<AddProject addProject={addProject} />} />
-        <Route
-          path="/project/:id"
-          element={<ProjectDetails projects={projects} />}
-        />
-      </Routes>
-    </Router>
+      <div>
+        <h1>My Projects </h1>
+        
+
+        {/* Project List - props demo */}
+        <div>
+          {projects.map((project) => (
+            <div key={project.id}>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <hr />
+            </div>
+          ))}
+        </div>
+
+        {/* Add Form - state + events */}
+        <div>
+          <h2>Add Project</h2>
+          <input 
+            type="text" 
+            placeholder="Project title" 
+            id="title" 
+            onChange={(e) => {/* state would go here */}}
+          />
+          <br />
+          <textarea 
+            placeholder="Description" 
+            id="desc"
+          />
+          <br />
+          <button 
+            type="button" 
+            onClick={() => {
+              const title = document.getElementById('title').value;
+              const desc = document.getElementById('desc').value;
+              if (title) addProject(title, desc);
+            }}
+          >Add Project</button>
+        </div>
+      </div>
+    </div>
   );
 }
 
